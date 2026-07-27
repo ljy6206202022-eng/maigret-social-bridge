@@ -1,6 +1,7 @@
 name: Linting and testing
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
