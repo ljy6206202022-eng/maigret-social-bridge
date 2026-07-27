@@ -11,5 +11,7 @@
 - 2026-07-28：Black、Flake8 致命规则、Mypy、JSON/YAML 解析、Skill quick validator 和 `git diff --check` 全部通过。
 - 2026-07-28：真实 Social Bridge 烟测得到小红书、Bilibili、微博、QQ、X 共 5 个 claimed；微信保留 `manual_only`，飞书保留 `requires_auth`；虚构小红书 ID 返回 404/available。
 - 2026-07-28：下游 CI 保留 Python 测试与 CodeQL；DockerHub、PyPI、自动 Release 和站点榜单更新改为手动触发，避免冒用上游发布权限。
-- 当前顺序：公开 GitHub 仓库 → 匿名 HTTP/内容/CI 复核。
+- 2026-07-28：公开仓库发布至 <https://github.com/ljy6206202022-eng/maigret-social-bridge>；默认分支 `main`，代码验收提交 `01e1bb1`。
+- 2026-07-28：匿名仓库页、Raw Skill、Raw 平台注册表均为 HTTP 200；GitHub Python 3.10–3.14、最小依赖安装 6 个作业全部通过，CodeQL 通过。
+- 当前状态：实现、测试、Skill 校验、发布与匿名复核全部完成。
 - 最大风险：平台反爬和标识符不是用户名；必须保持受限状态，不能为追求覆盖制造假阳性。
