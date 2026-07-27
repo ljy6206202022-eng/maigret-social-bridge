@@ -1,8 +1,9 @@
 name: Package exe with PyInstaller - Windows
 
 on:
-  push:
-    branches: [main, dev]
+  # Packaging creates a GitHub Release, so it must be an explicit maintainer
+  # action in this downstream project.
+  workflow_dispatch:
 
 jobs:
   build:

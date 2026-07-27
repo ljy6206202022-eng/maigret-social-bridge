@@ -15,8 +15,8 @@ def detect_error_page(
     Three signals, checked in order:
       1. Site-specific failure markers (``fail_flags`` substring match).
       2. Generic provider / bot-protection wording (``errors.detect``).
-      3. HTTP status — 403 (unless suppressed), >=500 server. HTTP 999
-         (LinkedIn anti-bot) is a valid "not-found", not an error.
+      3. HTTP status — 403 (unless suppressed), 429 rate limit, >=500 server.
+         HTTP 999 (LinkedIn anti-bot) is a valid "not-found", not an error.
     """
     if fail_flags and html_text:
         for flag, msg in fail_flags.items():
@@ -29,6 +29,8 @@ def detect_error_page(
 
     if status_code == 403 and not ignore_403:
         return CheckError("Access denied", f"403 status code, {errors.PROXY_RECOMMENDATION}")
+    if status_code == 429:
+        return CheckError("Rate limited", "429 status code")
     if status_code == 999:
         return None
     if status_code >= 500:

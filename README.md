@@ -1,4 +1,46 @@
-# Maigret
+# Maigret Social Bridge
+
+This repository is an evidence-aware extension of
+[soxoj/maigret](https://github.com/soxoj/maigret). It keeps Maigret's
+3,000+ site rules, asynchronous checkers, public-profile extraction and report
+formats, then adds:
+
+- a capability registry for Douyin, Xiaohongshu, Bilibili, Weibo, QQ/Qzone,
+  Momo, WeChat, X, Feishu, Kuaishou and additional social platforms;
+- stable platform-ID and public profile-URL parsing;
+- a direct Xiaohongshu profile-ID checker;
+- a `maigret-social` planner/scanner that preserves `requires_auth`,
+  `manual_only`, rate-limit and unknown outcomes;
+- an installable Codex Skill at
+  [`skills/maigret-social-intel`](skills/maigret-social-intel/SKILL.md).
+
+The extension does not pretend every display name is a public username.
+Platforms without a stable anonymous lookup are kept as explicit restricted
+states instead of false positives or false negatives.
+
+```bash
+python -m pip install .
+
+maigret-social plan \
+  --username soxoj \
+  --id bilibili=2 \
+  --id qq=10001 \
+  --id xhs=641c60f7000000001400e17e
+
+maigret-social scan \
+  --username soxoj \
+  --id bilibili=2 \
+  --id qq=10001 \
+  --json-out report.json \
+  --markdown-out report.md
+```
+
+See the [architecture](skills/maigret-social-intel/references/architecture.md)
+and [platform capability
+matrix](skills/maigret-social-intel/references/platform-matrix.md). The
+original MIT license and upstream history are preserved.
+
+## Upstream Maigret
 
 <div align="center">
   <div>

@@ -1,8 +1,9 @@
 name: Update sites rating and statistics
 
 on:
-  push:
-    branches: [ main ]
+  # Upstream site-rating maintenance can create commits and pull requests.
+  # Run it only when a downstream maintainer explicitly requests it.
+  workflow_dispatch:
 
 concurrency:
   group: update-sites-${{ github.ref }}

@@ -15,6 +15,7 @@ Maigret can search against not only ordinary usernames, but also through certain
 - **yelp_userid** - Yelp inner user identifier.
 - **qq_id** - QQ (Tencent) numeric account number, also used as the Qzone profile id.
 - **bilibili_id** - Bilibili numeric user id (the ``mid`` in a ``space.bilibili.com/{mid}`` profile URL).
+- **xiaohongshu_id** - Xiaohongshu stable 24-character hexadecimal profile identifier.
 
 Example
 -------
@@ -34,3 +35,13 @@ Or, to look up the Bilibili user id ``2`` (the ``mid`` from ``space.bilibili.com
    $ maigret 2 --id-type bilibili_id
 
 Maigret resolves the account via the Bilibili user-card API and, when found, extracts the nickname, avatar, signature and follower count.
+
+To check a Xiaohongshu profile identifier from a public profile URL:
+
+.. code-block:: console
+
+   $ maigret 641c60f7000000001400e17e --id-type xiaohongshu_id --no-autoupdate
+
+The Xiaohongshu rule uses the public profile path and browser TLS impersonation.
+Rate limits, login walls and anti-bot responses remain ``Unknown`` rather than
+being converted to an available username.

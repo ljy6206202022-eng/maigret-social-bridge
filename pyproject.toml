@@ -5,13 +5,13 @@ build-backend = "poetry.core.masonry.api"
 [tool.poetry]
 name = "maigret"
 version = "0.6.3"
-description = "🕵️‍♂️ Collect a dossier on a person by username from thousands of sites."
+description = "Evidence-aware Maigret extension for public usernames and platform-specific social IDs."
 authors = ["Soxoj <soxoj@protonmail.com>"]
 readme = "README.md"
 license = "MIT License"
-homepage = "https://pypi.org/project/maigret"
+homepage = "https://github.com/ljy6206202022-eng/maigret-social-bridge"
 documentation = "https://maigret.readthedocs.io"
-repository = "https://github.com/soxoj/maigret"
+repository = "https://github.com/ljy6206202022-eng/maigret-social-bridge"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
@@ -99,4 +99,5 @@ black = ">=25.1,<27.0"
 [tool.poetry.scripts]
 # Run with: poetry run maigret <username>
 maigret = "maigret.maigret:run"
+maigret-social = "maigret.social:run"
 update_sitesmd = "utils.update_site_data:main"

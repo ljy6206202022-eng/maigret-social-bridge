@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maigret Social Intel"
+  short_description: "Plan and run evidence-aware cross-platform username scans"
+  default_prompt: "Use $maigret-social-intel to plan and run a public social-profile scan without turning blocked checks into false negatives."

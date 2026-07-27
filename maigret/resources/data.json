@@ -42,6 +42,23 @@
                 "video"
             ]
         },
+        "Xiaohongshu": {
+            "type": "xiaohongshu_id",
+            "regexCheck": "^[0-9a-fA-F]{24}$",
+            "checkType": "status_code",
+            "url": "https://www.xiaohongshu.com/user/profile/{username}",
+            "urlMain": "https://www.xiaohongshu.com/",
+            "usernameClaimed": "641c60f7000000001400e17e",
+            "usernameUnclaimed": "000000000000000000000000",
+            "tags": [
+                "cn",
+                "photo",
+                "social"
+            ],
+            "protection": [
+                "tls_fingerprint"
+            ]
+        },
         "Facebook": {
             "regexCheck": "^[a-zA-Z0-9_\\.]{3,49}(?<!\\.com|\\.org|\\.net)$",
             "checkType": "message",

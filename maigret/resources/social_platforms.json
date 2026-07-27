@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-07-28",
+  "upstream_commit": "0fd5bf66e8da32f866c0ee7f4af0eeccd60dc250",
+  "capability_states": {
+    "auto_username": "A public username can be checked by an existing Maigret rule.",
+    "auto_identifier": "A platform-specific stable identifier can be checked by Maigret.",
+    "profile_url_only": "A supplied stable identifier can form a public profile URL, but anonymous existence detection is not reliable.",
+    "requires_auth": "The official interface requires an application token, tenant scope, or user authorization.",
+    "manual_only": "No stable anonymous public profile lookup is available for this identifier."
+  },
+  "platforms": [
+    {
+      "key": "douyin",
+      "aliases": ["抖音"],
+      "display_name": "抖音",
+      "capability": "profile_url_only",
+      "identifier_type": "douyin_sec_uid",
+      "identifier_regex": "^MS4wLjAB[A-Za-z0-9_-]{20,}$",
+      "profile_url_template": "https://www.douyin.com/user/{identifier}",
+      "url_patterns": [
+        "^https?://(?:www\\.)?douyin\\.com/user/(?P<identifier>MS4wLjAB[A-Za-z0-9_-]+)"
+      ],
+      "maigret_sites": [],
+      "reason": "Real and fabricated sec_uid pages currently return the same JavaScript shell; the official user-info API requires access_token and open_id.",
+      "evidence_urls": [
+        "https://partner.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/account-permission/get-account-open-info"
+      ]
+    },
+    {
+      "key": "xiaohongshu",
+      "aliases": ["xhs", "rednote", "小红书"],
+      "display_name": "小红书",
+      "capability": "auto_identifier",
+      "identifier_type": "xiaohongshu_id",
+      "identifier_regex": "^[0-9a-fA-F]{24}$",
+      "profile_url_template": "https://www.xiaohongshu.com/user/profile/{identifier}",
+      "url_patterns": [
+        "^https?://(?:www\\.)?xiaohongshu\\.com/user/profile/(?P<identifier>[0-9a-fA-F]{24})"
+      ],
+      "maigret_sites": ["Xiaohongshu"],
+      "reason": "The stable 24-hex profile ID produces a public profile route; current anonymous checks distinguish a real 200 from a fabricated 404.",
+      "evidence_urls": [
+        "https://agora.xiaohongshu.com/doc"
+      ]
+    },
+    {
+      "key": "bilibili",
+      "aliases": ["b站", "哔哩哔哩"],
+      "display_name": "哔哩哔哩",
+      "capability": "auto_identifier",
+      "identifier_type": "bilibili_id",
+      "identifier_regex": "^[1-9][0-9]{0,14}$",
+      "profile_url_template": "https://space.bilibili.com/{identifier}",
+      "url_patterns": [
+        "^https?://space\\.bilibili\\.com/(?P<identifier>[1-9][0-9]{0,14})"
+      ],
+      "maigret_sites": ["Bilibili"],
+      "reason": "Upstream Maigret checks the public user-card endpoint by numeric mid.",
+      "evidence_urls": [
+        "https://space.bilibili.com/2"
+      ]
+    },
+    {
+      "key": "weibo",
+      "aliases": ["微博"],
+      "display_name": "微博",
+      "capability": "auto_username",
+      "identifier_type": "username",
+      "identifier_regex": "^[^/?#]{1,64}$",
+      "profile_url_template": "https://weibo.com/n/{identifier}",
+      "url_patterns": [
+        "^https?://(?:www\\.)?weibo\\.com/n/(?P<identifier>[^/?#]+)"
+      ],
+      "maigret_sites": ["Weibo"],
+      "reason": "Upstream Maigret refreshes the anonymous visitor cookie and checks the public profile-info endpoint.",
+      "evidence_urls": [
+        "https://weibo.com"
+      ]
+    },
+    {
+      "key": "qq",
+      "aliases": ["qzone", "腾讯qq"],
+      "display_name": "QQ / Qzone",
+      "capability": "auto_identifier",
+      "identifier_type": "qq_id",
+      "identifier_regex": "^(?:[1-9][0-9]{4,8}|[1-3][0-9]{9})$",
+      "profile_url_template": "https://user.qzone.qq.com/{identifier}",
+      "url_patterns": [
+        "^https?://user\\.qzone\\.qq\\.com/(?P<identifier>[1-9][0-9]{4,9})"
+      ],
+      "maigret_sites": ["QQ"],
+      "reason": "Upstream Maigret checks the public Qzone portrait endpoint by numeric QQ ID.",
+      "evidence_urls": [
+        "https://user.qzone.qq.com/10001"
+      ]
+    },
+    {
+      "key": "momo",
+      "aliases": ["陌陌"],
+      "display_name": "陌陌",
+      "capability": "profile_url_only",
+      "identifier_type": "momo_id",
+      "identifier_regex": "^[1-9][0-9]{4,17}$",
+      "profile_url_template": "https://www.immomo.com/invite/{identifier}?mark=personal",
+      "url_patterns": [
+        "^https?://(?:www\\.)?immomo\\.com/invite/(?P<identifier>[1-9][0-9]{4,17})"
+      ],
+      "maigret_sites": [],
+      "reason": "Legacy public invite URLs exist, but current anonymous requests redirect both real and fabricated IDs to the homepage.",
+      "evidence_urls": [
+        "https://www.immomo.com/"
+      ]
+    },
+    {
+      "key": "wechat",
+      "aliases": ["weixin", "微信"],
+      "display_name": "微信",
+      "capability": "manual_only",
+      "identifier_type": "wechat_id",
+      "identifier_regex": "^[A-Za-z][A-Za-z0-9_-]{5,19}$",
+      "profile_url_template": null,
+      "url_patterns": [],
+      "maigret_sites": [],
+      "reason": "A personal WeChat ID has no anonymous public web profile. OpenID and UnionID are scoped identifiers obtained inside authorized app ecosystems.",
+      "evidence_urls": [
+        "https://pay.wechatpay.cn/doc/v3/merchant/4012068676"
+      ]
+    },
+    {
+      "key": "x",
+      "aliases": ["twitter", "推特"],
+      "display_name": "X",
+      "capability": "auto_username",
+      "identifier_type": "username",
+      "identifier_regex": "^[A-Za-z0-9_]{1,15}$",
+      "profile_url_template": "https://x.com/{identifier}",
+      "url_patterns": [
+        "^https?://(?:www\\.)?(?:x|twitter)\\.com/(?P<identifier>[A-Za-z0-9_]{1,15})(?:[/?#]|$)"
+      ],
+      "maigret_sites": ["Twitter"],
+      "reason": "The upstream Twitter checker uses a guest-token activation flow; the official X API alternatively supports username lookup with bearer access.",
+      "evidence_urls": [
+        "https://developer.twitter.com/apitools/api?endpoint=%2F2%2Fusers%2Fby&method=get"
+      ]
+    },
+    {
+      "key": "feishu",
+      "aliases": ["lark", "飞书"],
+      "display_name": "飞书",
+      "capability": "requires_auth",
+      "identifier_type": "feishu_user_id",
+      "identifier_regex": "^(?:ou_|on_)?[A-Za-z0-9_-]{4,64}$",
+      "profile_url_template": null,
+      "url_patterns": [],
+      "maigret_sites": [],
+      "reason": "Feishu user_id is tenant-scoped, open_id is app-scoped, and union_id is developer-scoped; contact lookup requires an access token and granted directory scope.",
+      "evidence_urls": [
+        "https://open.feishu.cn/document/server-docs/contact-v3/user/get?lang=zh-CN"
+      ]
+    },
+    {
+      "key": "kuaishou",
+      "aliases": ["快手"],
+      "display_name": "快手",
+      "capability": "profile_url_only",
+      "identifier_type": "kuaishou_user_id",
+      "identifier_regex": "^[A-Za-z0-9_-]{8,64}$",
+      "profile_url_template": "https://www.kuaishou.com/profile/{identifier}",
+      "url_patterns": [
+        "^https?://(?:www\\.)?kuaishou\\.com/profile/(?P<identifier>[A-Za-z0-9_-]{8,64})"
+      ],
+      "maigret_sites": [],
+      "reason": "Real and fabricated profile IDs currently return the same JavaScript shell to anonymous HTTP clients.",
+      "evidence_urls": [
+        "https://open.kuaishou.com/"
+      ]
+    },
+    {
+      "key": "zhihu",
+      "aliases": ["知乎"],
+      "display_name": "知乎",
+      "capability": "auto_username",
+      "identifier_type": "username",
+      "identifier_regex": "^[^/?#]{1,100}$",
+      "profile_url_template": "https://www.zhihu.com/people/{identifier}",
+      "url_patterns": [
+        "^https?://(?:www\\.)?zhihu\\.com/people/(?P<identifier>[^/?#]+)"
+      ],
+      "maigret_sites": ["Zhihu"],
+      "reason": "Covered by the upstream Maigret site database.",
+      "evidence_urls": [
+        "https://www.zhihu.com/"
+      ]
+    },
+    {
+      "key": "douban",
+      "aliases": ["豆瓣"],
+      "display_name": "豆瓣",
+      "capability": "auto_username",
+      "identifier_type": "username",
+      "identifier_regex": "^[^/?#]{1,100}$",
+      "profile_url_template": null,
+      "url_patterns": [],
+      "maigret_sites": ["Douban"],
+      "reason": "Covered by the upstream Maigret site database.",
+      "evidence_urls": [
+        "https://www.douban.com/"
+      ]
+    },
+    {
+      "key": "telegram",
+      "aliases": ["电报"],
+      "display_name": "Telegram",
+      "capability": "auto_username",
+      "identifier_type": "username",
+      "identifier_regex": "^[A-Za-z][A-Za-z0-9_]{4,}$",
+      "profile_url_template": "https://t.me/{identifier}",
+      "url_patterns": [
+        "^https?://t\\.me/(?P<identifier>[A-Za-z][A-Za-z0-9_]{4,})"
+      ],
+      "maigret_sites": ["Telegram"],
+      "reason": "Covered by the upstream Maigret site database.",
+      "evidence_urls": [
+        "https://t.me/"
+      ]
+    },
+    {
+      "key": "threads",
+      "aliases": [],
+      "display_name": "Threads",
+      "capability": "auto_username",
+      "identifier_type": "username",
+      "identifier_regex": "^[A-Za-z0-9._]{1,30}$",
+      "profile_url_template": "https://www.threads.com/@{identifier}",
+      "url_patterns": [
+        "^https?://(?:www\\.)?threads\\.com/@(?P<identifier>[A-Za-z0-9._]{1,30})"
+      ],
+      "maigret_sites": ["Threads"],
+      "reason": "Covered by the upstream Maigret site database with TLS impersonation.",
+      "evidence_urls": [
+        "https://www.threads.com/"
+      ]
+    },
+    {
+      "key": "bluesky",
+      "aliases": ["bsky"],
+      "display_name": "Bluesky",
+      "capability": "auto_username",
+      "identifier_type": "username",
+      "identifier_regex": "^[A-Za-z0-9.-]{1,253}$",
+      "profile_url_template": "https://bsky.app/profile/{identifier}",
+      "url_patterns": [
+        "^https?://bsky\\.app/profile/(?P<identifier>[A-Za-z0-9.-]{1,253})"
+      ],
+      "maigret_sites": ["Bluesky"],
+      "reason": "Covered by the upstream Maigret site database through Bluesky's public API.",
+      "evidence_urls": [
+        "https://public.api.bsky.app/"
+      ]
+    }
+  ]
+}

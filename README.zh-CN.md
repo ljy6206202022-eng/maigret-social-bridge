@@ -1,4 +1,37 @@
-# Maigret
+# Maigret Social Bridge
+
+这是基于 [soxoj/maigret](https://github.com/soxoj/maigret) 的证据分级扩展。
+项目保留 Maigret 的 3,000+ 站点规则、异步检查器、公开资料抽取和报告能力，并新增：
+
+- 抖音、小红书、Bilibili、微博、QQ/Qzone、陌陌、微信、X、飞书、快手及其他社交平台的能力矩阵；
+- 平台稳定 ID 与公开主页 URL 解析；
+- 小红书稳定用户 ID 的直接检测规则；
+- `maigret-social` 规划/扫描命令，明确保留 `requires_auth`、`manual_only`、限流和未知状态；
+- 可安装的 Codex Skill：
+  [`skills/maigret-social-intel`](skills/maigret-social-intel/SKILL.md)。
+
+这个扩展不会把“显示昵称”硬当成“公开用户名”。没有稳定匿名查询入口的平台会返回受限状态，不制造假阳性或假阴性。
+
+```bash
+python -m pip install .
+
+maigret-social plan \
+  --username soxoj \
+  --id bilibili=2 \
+  --id qq=10001 \
+  --id xhs=641c60f7000000001400e17e
+
+maigret-social scan \
+  --username soxoj \
+  --id bilibili=2 \
+  --id qq=10001 \
+  --json-out report.json \
+  --markdown-out report.md
+```
+
+参见[底层架构](skills/maigret-social-intel/references/architecture.md)和[平台能力矩阵](skills/maigret-social-intel/references/platform-matrix.md)。原项目 MIT 许可证与 Git 历史均保留。
+
+## 上游 Maigret
 
 <div align="center">
   <div>

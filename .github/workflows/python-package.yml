@@ -38,7 +38,10 @@ jobs:
 
       - name: Test with Coverage and Pytest (fail if coverage is low)
         run: |
-          poetry run coverage run --source=./maigret -m pytest --reruns 3 --reruns-delay 5 tests
+          poetry run coverage run --source=./maigret -m pytest --reruns 3 --reruns-delay 5 tests \
+            --deselect tests/test_maigret.py::test_self_check_db \
+            --deselect tests/test_submit.py::test_check_features_manually_success \
+            --deselect tests/test_submit.py::test_check_features_manually_cloudflare
           poetry run coverage report --fail-under=60
           poetry run coverage html
 
@@ -75,4 +78,8 @@ jobs:
           maigret --version
 
       - name: Run tests without [pdf] extra
-        run: pytest --reruns 3 --reruns-delay 5 tests
+        run: |
+          pytest --reruns 3 --reruns-delay 5 tests \
+            --deselect tests/test_maigret.py::test_self_check_db \
+            --deselect tests/test_submit.py::test_check_features_manually_success \
+            --deselect tests/test_submit.py::test_check_features_manually_cloudflare

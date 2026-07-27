@@ -71,6 +71,7 @@ SUPPORTED_IDS = (
     "orcid",
     "qq_id",
     "bilibili_id",
+    "xiaohongshu_id",
 )
 
 BAD_CHARS = "#"

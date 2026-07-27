@@ -1,8 +1,9 @@
 name: Build docker image and push to DockerHub
 
 on:
-  push:
-    branches: [ main, dev ]
+  # This fork does not own the upstream Docker Hub credentials. Keep image
+  # publishing available to maintainers without failing every source push.
+  workflow_dispatch:
 
 jobs:
   docker:
